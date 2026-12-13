@@ -45,7 +45,7 @@ function applyShot(run, shot, seed) {
     const wisp = combat.enemies[0];
     wisp.frail = 2;
     combat.floatText(wisp.x, wisp.y - 46, '-9', '#ffd34d');
-    combat.floatText(wisp.x, wisp.y - 94, 'frail +2', '#d9a7ff');
+    combat.floatText(wisp.x + 100, wisp.y - 70, 'frail +2', '#d9a7ff');
     const mite = combat.enemies[1];
     combat.floatText(mite.x, mite.y - 46, '-6', '#ffd34d');
     run.combat = combat;
@@ -72,12 +72,14 @@ function applyShot(run, shot, seed) {
   return false;
 }
 
-// Spread a combat's enemies across the right side of the canvas.
+// Spread a combat's enemies across the right side of the canvas. A lone
+// foe stands nearer the middle so the scene stays balanced.
 function layoutEnemies(combat) {
   const foes = combat.enemies;
   const n = foes.length;
+  const center = n === 1 ? 760 : 860;
   foes.forEach((e, i) => {
-    e.x = 860 + (i - (n - 1) / 2) * 240;
+    e.x = center + (i - (n - 1) / 2) * 240;
     e.y = 300;
   });
 }

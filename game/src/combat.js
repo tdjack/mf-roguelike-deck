@@ -136,7 +136,8 @@ Combat.prototype.playCard = function (handIndex) {
   const applyAmount = cardField(card, 'applyAmount') || 0;
   if (apply && target) {
     target[apply] = (target[apply] || 0) + applyAmount;
-    this.floatText(target.x, target.y - 94, apply + ' +' + applyAmount, '#d9a7ff');
+    // Off to the side, so the text never strikes through the enemy's name.
+    this.floatText(target.x + 100, target.y - 70, apply + ' +' + applyAmount, '#d9a7ff');
   }
   this.log.push('Played ' + cardName(card) + '.');
   this.checkEnd();

@@ -102,6 +102,18 @@ const Game = {
     }
   },
 
+  // The room at a click point, if the click lands on an available node.
+  // Computed from the click itself, not the last drawn hover state, so a
+  // fast click right after moving the mouse still lands.
+  nodeAtClick: function (x, y) {
+    const avail = availableNodes(this.run.map);
+    for (let i = 0; i < avail.length; i++) {
+      const pos = mapNodePos(avail[i]);
+      if (Math.hypot(x - pos.x, y - pos.y) <= 34) return avail[i];
+    }
+    return null;
+  },
+
   startCombat: function (node) {
     const run = this.run;
     const ids = encounterFor(node.tier, run.rng);
@@ -170,7 +182,8 @@ const Game = {
       return;
     }
     if (run.screen === 'map') {
-      if (this.hit.hoverNode) this.enterRoom(this.hit.hoverNode);
+      const node = this.nodeAtClick(x, y);
+      if (node) this.enterRoom(node);
       return;
     }
     if (run.screen === 'combat' && run.combat) {

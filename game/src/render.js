@@ -251,8 +251,9 @@ function drawEnemy(ctx, enemy, selected) {
   }
   drawEnemyFigure(ctx, enemy);
   drawIntent(ctx, enemy);
-  drawHpBar(ctx, enemy.x - 55, enemy.y + 68, 110, enemy.hp, enemy.maxHp, enemy.block);
-  drawStatusRow(ctx, enemy.x, enemy.y + 104, enemy.weak, enemy.frail);
+  // HP bar sits below the selection ellipse, never under it.
+  drawHpBar(ctx, enemy.x - 55, enemy.y + 76, 110, enemy.hp, enemy.maxHp, enemy.block);
+  drawStatusRow(ctx, enemy.x, enemy.y + 112, enemy.weak, enemy.frail);
   ctx.fillStyle = COLORS.cream;
   ctx.font = 'bold 15px Georgia, serif';
   ctx.textAlign = 'center';
