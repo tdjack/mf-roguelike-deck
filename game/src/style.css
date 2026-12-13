@@ -1,0 +1,22 @@
+/* Emberdeep Delve — page chrome. The game itself is drawn on the canvas;
+   this file only centers it and paints the page behind it. */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #120d08;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas#game {
+  width: min(100vw, 160vh);
+  height: min(100vh, 62.5vw);
+  image-rendering: auto;
+  cursor: pointer;
+}
